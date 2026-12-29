@@ -1,0 +1,61 @@
+.learn-more { align-self: start; padding: 15px 0 3px; }
+.learn-more:hover svg { transform: translateX(4px); }
+.case {
+  width: min(90%, 910px);
+  max-height: 90dvh;
+  margin: auto;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 25px 80px #0004;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  --pad: clamp(20px, 3vw, 36px);
+}
+.case[open] { display: flex; flex-direction: column; animation: rise .35s ease-out; }
+.case::backdrop { background: #040719aa; backdrop-filter: blur(8px); }
+body:has(dialog[open]) { overflow: hidden; }
+.case-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px var(--pad);
+  color: var(--muted);
+  font-size: 14px;
+}
+.case-bar button { min-height: 40px; }
+.case-bar h2 { font-size: clamp(23px, 3vw, 31px); color: var(--ink); }
+.case-bar .icon-button { background: var(--wash); margin-right: -6px; }
+.case-body { border-block: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain; }
+.case-body:focus-visible { outline-offset: -4px; }
+.case-layout {
+  padding: var(--pad);
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: var(--pad);
+  animation: arrive .35s ease-out;
+}
+.case-layout ol { counter-reset: steps; }
+.case-layout li { counter-increment: steps; position: relative; padding-left: 40px; }
+.case-layout li:not(:last-child) { margin-bottom: 21px; }
+.case-layout li::before {
+  content: counter(steps, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 3px;
+  font-weight: 700;
+  color: var(--link);
+  font-size: 14px;
+}
+.case-layout h3 { font-size: 18px; font-weight: 700; letter-spacing: -.03em; }
+.case-layout p { color: var(--muted); line-height: 1.55; margin-top: 5px; font-size: 15px; }
+.case .project-links, .case .project-links a { display: flex; align-items: center; gap: 8px; }
+.case .project-links { gap: 18px; margin-top: 16px; font-size: 15px; font-weight: 600; }
+.case .project-links a { min-height: 38px; }
+.case .project-links a:hover { color: var(--link); }
+@media (max-width: 760px) {
+  .case-layout { grid-template-columns: minmax(0,1fr); }
+  .case-layout .art { max-width: 345px; margin: auto; }
+  .case-layout li { padding-left: 30px; }
+  .case .project-links { justify-content: center; margin-top: 8px; }
+  .case-bar { padding-block: 8px; }
+}

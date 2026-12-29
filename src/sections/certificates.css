@@ -1,0 +1,44 @@
+.certificates { border-top: 1px solid var(--line); }
+.certificate-grid {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.certificate {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  height: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: clamp(20px, 2vw, 28px);
+}
+.certificate:hover { border-color: var(--link); transform: translateY(-2px); }
+.credential-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; }
+.credential-icon.purple { color: #6439bc; background: #f0e9ff; }
+.credential-icon.blue { color: #2052cd; background: #e5efff; }
+.credential-icon.green { color: #126954; background: #d9f5e9; }
+.credential-icon.orange { color: #ab421c; background: #ffebdb; }
+.issuer, .credential-action, .credential-action span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.issuer, .credential-action { justify-content: space-between; flex-wrap: wrap; }
+.issuer { color: var(--muted); font-size: 14px; font-weight: 550; }
+.issuer time { font-weight: 450; white-space: nowrap; }
+.certificate h3 { margin: 9px 0 17px; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.032em; }
+.credential-action span { color: var(--link); font-size: 14px; font-weight: 650; }
+.credential-action small { color: var(--muted); font-size: 12px; }
+@media (max-width: 900px) {
+  .certificate-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .certificate-grid { gap: 14px; margin-top: 24px; }
+  .certificate { padding: 18px 16px; gap: 13px; }
+  .credential-icon { width: 38px; height: 38px; border-radius: 10px; }
+  .credential-icon svg { width: 21px; }
+  .issuer { font-size: 13px; }
+  .certificate h3 { font-size: 18px; margin-bottom: 12px; }
+}

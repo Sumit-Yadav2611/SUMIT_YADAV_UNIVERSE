@@ -1,0 +1,103 @@
+#about, #skills { border-top: 1px solid var(--line); }
+.coding-links { display: flex; gap: 12px 23px; flex-wrap: wrap; margin-top: 25px; }
+.education h3 { font-size: 25px; font-weight: 700; display: flex; align-items: center; gap: 12px; letter-spacing: -.03em; }
+.education h3 svg { color: var(--link); width: 28px; height: 28px; }
+.education ol { position: relative; margin: 24px 0 0 13px; }
+.education ol::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  inset: 9px auto 0 0;
+  background: linear-gradient(var(--link),var(--line) 90%,transparent);
+}
+.education li { padding-left: 28px; position: relative; color: var(--muted); font-size: 15px; }
+.education li + li { margin-top: 22px; }
+.education li::before {
+  content: "";
+  position: absolute;
+  height: 9px;
+  width: 9px;
+  border-radius: 100%;
+  background: var(--link);
+  top: 7px;
+  left: -4px;
+  box-shadow: 0 0 0 5px var(--tint);
+}
+.education li span { color: var(--link); font-size: 14px; font-weight: 600; }
+.education h4 { color: var(--ink); font-size: 19px; letter-spacing: -.025em; font-weight: 680; margin-block: 3px; }
+.milestones {
+  margin-top: 54px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  padding-block: 32px;
+  gap: 25px 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(120deg, var(--wash), var(--glass));
+}
+.milestones div { display: flex; flex-direction: column-reverse; align-items: center; text-align: center; gap: 8px; padding-inline: 8px; }
+.milestones div + div { border-left: 1px solid var(--line); }
+.milestones dt { font-size: 15px; color: var(--muted); }
+.milestones dd {
+  color: var(--link);
+  font: 800 clamp(30px,3.2vw,44px)/1.2 "Manrope Variable", sans-serif;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.categories { display: flex; flex-wrap: wrap; gap: 8px; }
+.categories button {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--muted);
+}
+.categories button:hover { color: var(--link); border-color: var(--link); }
+.categories [aria-pressed="true"] { color: var(--link); background: var(--tint); border-color: var(--link); }
+.skill-panel { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: 6%; }
+.skill-panel ul { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.skill-panel li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 600;
+  padding: 18px;
+  background: var(--wash);
+  border-radius: 13px;
+  animation: arrive .38s ease-out backwards;
+}
+.skill-panel svg { width: 1.75em; }
+[data-theme="dark"] .skill-panel li svg { filter: brightness(1.5); }
+[data-theme="dark"] .skill-panel :is([data-icon="nextdotjs"], [data-icon="express"], [data-icon="openjdk"]) { fill: white; }
+[data-theme="dark"] .skill-panel :is([data-icon="pandas"], [data-icon="numpy"], [data-icon="sqlite"]) { fill: #6998d6; }
+[data-theme="light"] .skill-panel [data-icon="react"] { fill: #087ea4; }
+.skill-panel .example { color: var(--muted); line-height: 1.65; animation: arrive .4s ease-out; }
+.example a { margin-top: 12px; }
+@media (max-width: 1100px) {
+  .skill-panel { gap: 4%; }
+  .skill-panel li { padding: 16px 12px; gap: 10px; font-size: 15px; }
+}
+@media (max-width: 960px) {
+  #skills .section-heading { align-items: start; flex-direction: column; gap: 24px; }
+  .skill-panel { grid-template-columns: 1fr; gap: 24px; }
+  .skill-panel li { padding: 17px; }
+  .milestones dt { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .milestones { grid-template-columns: repeat(2,1fr); margin-top: 40px; padding: 24px 0; }
+  .milestones div:nth-child(3) { border: none; }
+  .categories button { font-size: 14px; padding: 10px 14px; }
+  .education h4 { font-size: 17px; }
+  .skill-panel ul { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  .skill-panel li { gap: 8px; font-size: 14px; padding: 14px 10px; }
+  .skill-panel svg { width: 1.5em; }
+}
+@media (max-width: 500px) {
+  .categories { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
+  .categories button { padding-inline: 5px; }
+  .skill-panel li { padding-inline: 8px; gap: 7px; font-size: 13px; }
+  .milestones dt { font-size: 13px; }
+}

@@ -1,0 +1,34 @@
+# Sumit Yadav Universe
+
+My portfolio as a Computer Science and Engineering student at NIT Patna. Built with React, Vite, Canvas and SVG.
+
+## Explore
+
+- Open **How it works** to see the engineering behind JobBuddy AI, CineMatch AI and SumoChat AI. **Show more projects** reveals Tomato Live and Weather Hub.
+- Switch between skill categories for examples and repository links. The education timeline, coding milestones, certificates and résumé follow my application materials.
+- The portrait responds to pointer movement. The control beside the tech stack pauses motion. The page respects reduced motion preferences and remembers the theme.
+
+## Run locally
+
+Use Node.js 22.12 or newer and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run lint` and `npm run build` before publishing. Run `npm run preview` to test the production build.
+
+## Deploy on Vercel
+
+Import this repository as a separate Vite project. Use the repository root, the main branch and the build settings from `vercel.json`. Vite writes the static site to `dist`. The build uses the Vercel project domain for social previews.
+
+## Contact form
+
+With no configuration the form opens a draft in the visitor’s email app. To enable direct delivery, set the three public EmailJS client values listed in `.env.example` and rebuild. The template receives `from_name`, `from_email`, `message` and `to_name`. Set Reply-To to `from_email`. Keep private credentials out of client code.
+
+## Update content
+
+- Change contact and profile links in `src/profile.js` and keep the no-script email link in `index.html` in sync.
+- Edit projects, skills, education and certificates in the corresponding files under `src/sections`. Check each credential link in a signed-out browser.
+- Replace `public/Sumit_Yadav_Resume.pdf` to update the download. If you replace the photo, adjust the clipping path in `src/Components/Portrait.jsx`.

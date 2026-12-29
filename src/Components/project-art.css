@@ -1,0 +1,226 @@
+.art {
+  display: block;
+  aspect-ratio: 500 / 260;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+}
+.illustration {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  font-size: 3.15cqw;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #16182c;
+  transition: transform .4s ease;
+}
+.project:has(.project-heading a:last-child:hover) .illustration { transform: scale(1.04); }
+.illustration > div {
+  position: absolute;
+  box-shadow: 0 3cqw 6cqw -2cqw #15155732, inset 0 0 0 .2cqw #ffffff50;
+  border-radius: 3cqw;
+  padding: 2.4cqw 3cqw;
+}
+.illustration svg { width: 4cqw; height: 4cqw; }
+.illustration i {
+  display: block;
+  height: 1.5cqw;
+  border-radius: 1cqw;
+  background: #e2e3ed;
+  margin-top: 1.6cqw;
+}
+.illustration i:last-child { width: 66%; }
+
+.chat {
+  background: radial-gradient(ellipse at 100% 125%, #8a79ff 0%, transparent 63%),
+    radial-gradient(ellipse at 0 0, #b9a5ff, transparent 65%), #dcd8ff;
+}
+.chat-prompt, .chat-response {
+  display: flex;
+  align-items: center;
+  gap: 2.3cqw;
+}
+.chat-prompt {
+  background: #292452;
+  color: white;
+  right: 10%;
+  top: 16%;
+  transform: rotate(4deg);
+}
+.chat-prompt svg:first-child { color: #b2a9ff; }
+.chat-prompt svg:last-child, .job-status svg, .chat-response svg, .job-sheet svg:first-child {
+  box-sizing: content-box;
+  border-radius: 50%;
+  padding: 1.2cqw;
+  background: #7962fa;
+  color: white;
+}
+.chat-response {
+  background: white;
+  align-items: start;
+  top: 40%;
+  left: 11%;
+  transform: rotate(-4deg);
+}
+.chat-response > div { width: 43cqw; padding-block: .9cqw; }
+.chat-response svg { border-radius: 2cqw; }
+.chat-response i:nth-child(2) { width: 92%; }
+
+.delivery { background: #ffdfcb; }
+.delivery svg.route { width: 100%; height: 100%; opacity: .94; }
+.illustration .rider {
+  top: 46%;
+  left: 46%;
+  transform: translate(-50%, -50%);
+  background: #232332;
+  border: .65cqw solid white;
+  padding: 2cqw;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.3cqw #19162c19, 0 1cqw 2cqw #25233c44;
+}
+.rider svg { fill: white; color: white; transform: rotate(22deg); }
+.delivery .pin {
+  position: absolute;
+  color: #f2472f;
+  fill: white;
+  width: 11cqw;
+  height: 11cqw;
+  top: 15.5%;
+  left: 73%;
+  stroke-width: 3;
+  filter: drop-shadow(0 .8cqw 1.6cqw #9e2b1922);
+}
+.illustration .eta {
+  left: 52%;
+  top: 62%;
+  background: white;
+  border-radius: 6cqw;
+  font-size: 2.8cqw;
+}
+.eta b { margin-left: 2cqw; color: #d43d27; }
+
+.jobs { background: linear-gradient(135deg,#97d7c3,#daf6eb 56%,#b0e5c9); }
+.illustration .job-sheet {
+  background: white;
+  top: 16%;
+  left: 16%;
+  width: 60%;
+  padding: 4cqw;
+  transform: rotate(-6deg);
+  box-shadow: 0 3cqw 5cqw #2458402e, 2cqw 2cqw #f3fff7;
+}
+.jobs div div, .job-status, .forecast div {
+  display: flex;
+  gap: 2cqw;
+  align-items: center;
+}
+.job-sheet svg:first-child { background: #153f36; border-radius: 1.6cqw; }
+.job-sheet svg:last-child { margin-left: auto; color: #157557; }
+.job-sheet span {
+  margin-block: 2.6cqw 1.4cqw;
+  font-size: 2.2cqw;
+  padding: .6cqw 2cqw;
+  border-radius: 1cqw;
+  background: #e5f6ef;
+  color: #157557;
+}
+.job-status {
+  background: #153f36;
+  color: white;
+  transform: rotate(5deg);
+  right: 9%;
+  bottom: 15%;
+}
+.job-status svg { background: #97efbf; color: #124836; }
+
+.weather { background: linear-gradient(142deg,#519df7,#93d1ff 62%,#cfeeff); color: white; }
+.illustration .forecast {
+  left: 20%;
+  top: 14%;
+  width: 51%;
+  padding: 3.2cqw 5cqw;
+  height: 72%;
+  background: linear-gradient(140deg,#ffffff42,#fff1);
+  box-shadow: 0 2cqw 6cqw #0067b63b, inset 0 0 0 .25cqw #ffffff94;
+  border-radius: 5cqw;
+  transform: rotate(-5deg);
+}
+.forecast strong { font-size: 17cqw; line-height: 1.23; letter-spacing: -.08em; font-weight: 500; }
+.forecast div:last-child { font-size: 2.6cqw; }
+.weather .sun, .weather .cloud {
+  position: absolute;
+  filter: drop-shadow(0 2cqw 1.8cqw #1678bc40);
+}
+.weather .sun { top: 12%; right: 15%; width: 26cqw; height: 26cqw; color: #ffce4a; fill: #ffcf4e; }
+.weather .cloud { top: 24%; right: 19%; width: 32cqw; height: 32cqw; fill: #fff; stroke-width: 1; }
+
+.movies {
+  background: radial-gradient(ellipse at 99% 0, #ffaaa0, transparent 66%),
+    linear-gradient(130deg, #ffceb2, #ffbea6 60%, #f8929f);
+}
+.movies .cinema {
+  background: #332033;
+  transform: rotate(-6deg);
+  color: #fff;
+  inset: 11% 27% 13% 20%;
+  padding: 3cqw;
+}
+.cinema-brand, .cinema-stars { display: flex; align-items: center; gap: 1.5cqw; }
+.cinema-poster {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 75% 80%, #ffcf8d 23%, transparent 23.5%),
+    linear-gradient(170deg, #e96279, #ffab73);
+  height: 20cqw;
+  border-radius: 1.5cqw;
+  margin: 2cqw 0;
+  overflow: hidden;
+  position: relative;
+}
+.cinema-poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #a63a5c, #6e234e);
+  clip-path: polygon(0 73%, 20% 28%, 39% 75%, 58% 53%, 85% 85%, 100% 62%, 100% 100%, 0 100%);
+}
+.cinema-poster svg {
+  position: relative;
+  padding: 2cqw;
+  width: 8cqw;
+  height: 8cqw;
+  color: white;
+  fill: white;
+  border-radius: 50%;
+  background: #4821368c;
+}
+.cinema-stars { gap: .9cqw; }
+.cinema-stars svg { width: 3cqw; height: 3cqw; color: #ffcc74; fill: currentColor; }
+.movies .cinema-picks { right: 9%; bottom: 13%; background: white; transform: rotate(6deg); }
+
+:is(.project:hover, .project:focus-within, .case) .illustration {
+  .job-status, .cinema-picks, .eta { animation: pop .62s cubic-bezier(.23,.87,.39,1.35); }
+  .chat-response i { transform-origin: left; animation: type .48s ease-out backwards; }
+  .chat-response i:nth-child(2) { animation-delay: .24s; }
+  .chat-response i:last-child { animation-delay: .48s; }
+  .sun { animation: orbit 3s ease-out; }
+  .cloud { animation: pass 2s ease-in-out; }
+  .cinema-stars svg { animation: pop .36s ease-out backwards; }
+  .cinema-stars svg:nth-child(2) { animation-delay: 80ms; }
+  .cinema-stars svg:nth-child(3) { animation-delay: 160ms; }
+  .cinema-stars svg:nth-child(4) { animation-delay: 240ms; }
+  .cinema-stars svg:nth-child(5) { animation-delay: 320ms; }
+  .rider { animation: ride 1.6s ease-in-out; }
+}
+@keyframes pop {
+  from { opacity: 0; scale: .75; translate: 0 20%; }
+  to { opacity: 1; scale: 1; translate: 0; }
+}
+@keyframes type { from { transform: scaleX(0); } }
+@keyframes pass { 50% { translate: 6cqw 0; } }
+@keyframes ride {
+  0% { translate: -14cqw 4.8cqw; }
+  85% { translate: 9cqw -3cqw; }
+}
