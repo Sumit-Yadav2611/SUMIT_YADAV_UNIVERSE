@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Github, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Github, X } from "lucide-react";
+import { SectionTitle } from "@/Components/SectionTitle";
 import { github } from "@/profile";
 import { ChatArt, DeliveryArt, JobsArt, MovieArt, WeatherArt } from "@/Components/ProjectArt";
 
@@ -8,6 +9,10 @@ import "./projects.css";
 const projects = [
   {
     name: "JobBuddy AI",
+    category: "Career platform",
+    period: "Dec 2026",
+    cover: "/work/jobbuddy.webp",
+    highlights: ["Turn a résumé into a searchable candidate profile.", "Rank openings by skill match and track each application."],
     repo: "JobBuddy-AI",
     Art: JobsArt,
     description: "Compare a resume against job listings to see which skills match and which are missing. Save roles and track applications from submission to offer.",
@@ -22,6 +27,10 @@ const projects = [
   },
   {
     name: "CineMatch AI",
+    category: "Recommendation engine",
+    period: "Dec 2026",
+    cover: "/work/cinematch.svg",
+    highlights: ["Compare movie tags using scikit-learn.", "Search in plain English with Gemini."],
     repo: "AI-Movie-Recommender-Streamlit",
     Art: MovieArt,
     description: "Find five movies similar to a favorite using cast, genre, and keyword data from TMDB. Ask Gemini for suggestions based on a mood or genre.",
@@ -34,6 +43,10 @@ const projects = [
   },
   {
     name: "SumoChat AI",
+    category: "Multimodal assistant",
+    period: "Aug 2026",
+    cover: "/work/sumochat.webp",
+    highlights: ["Extract PDF text on the server for Gemini.", "Preview and save FLUX images generated in chat."],
     repo: "SumoChat-AI",
     Art: ChatArt,
     description: "Ask questions about a PDF, analyze an image, or generate artwork in a single chat. Try it as a guest or sign in to save conversations.",
@@ -46,6 +59,10 @@ const projects = [
   },
   {
     name: "Tomato Live",
+    category: "Dispatch backend",
+    period: "Dec 2026",
+    cover: "/work/tomato.svg",
+    highlights: ["Check rider capacity and order state in one transaction.", "Stream live delivery updates to customers."],
     repo: "Tomato-Live-Order-dispatch-and-live-Tracking-",
     Art: DeliveryArt,
     description: "A delivery backend that matches orders to nearby riders. Database transactions prevent double assignments, and customers get live location and ETA updates.",
@@ -60,6 +77,10 @@ const projects = [
   },
   {
     name: "Weather Hub",
+    category: "Weather dashboard",
+    period: "Jun 2026",
+    cover: "/work/weather.webp",
+    highlights: ["Save favorite cities and compare five-day forecasts.", "Switch between map layers with Leaflet."],
     repo: "Weather-Hub",
     Art: WeatherArt,
     description: "Look up a city by voice or text to compare hourly forecasts, check air quality, and explore weather conditions on an interactive map.",
@@ -93,20 +114,33 @@ function ProjectLinks({ project }) {
 
 function ProjectCard({ index, onOpen }) {
   const project = projects[index];
-  const { name, Art, description, stack } = project;
+  const { name, cover, description, stack, category, period, highlights } = project;
+  const side = index % 2 ? 1 : -1;
   return (
-    <article className="project" data-reveal={(index % 3) * 80}>
-      <div className="art"><Art /></div>
-      <div className="project-heading">
-        <h3>{name}</h3>
-        <ProjectLinks project={project} />
+    <article className="project">
+      <span className="stop" aria-hidden="true">0{index + 1}</span>
+      <div className="project-picture" data-reveal="" data-side={side}>
+        <button className="cover" aria-haspopup="dialog" aria-label={`Explore ${name}`} onClick={() => onOpen(index)}>
+          <img src={cover} alt="" loading="lazy" />
+          <span><ArrowUpRight size={19} /></span>
+        </button>
       </div>
-      <p>{description}</p>
-      <ul>{stack.map((item) => <li key={item}>{item}</li>)}</ul>
-      <button className="text-link learn-more" aria-label={`How it works, ${name}`}
-        aria-haspopup="dialog" onClick={() => onOpen(index)}>
-        How it works <ArrowRight size={17} />
-      </button>
+      <div className="project-content" data-reveal="65" data-side={-side}>
+        <div className="project-meta"><span>{category}</span><span>{period}</span></div>
+        <h3>{name}</h3>
+        <p>{description}</p>
+        <ul className="highlights">
+          {highlights.map((line) => <li key={line}><Check size={17} />{line}</li>)}
+        </ul>
+        <ul className="tags">{stack.map((item) => <li key={item}>{item}</li>)}</ul>
+        <div className="project-actions">
+          <button className="text-link learn-more" aria-label={`How it works, ${name}`}
+            aria-haspopup="dialog" onClick={() => onOpen(index)}>
+            How it works <ArrowRight size={17} />
+          </button>
+          <ProjectLinks project={project} />
+        </div>
+      </div>
     </article>
   );
 }
@@ -158,27 +192,29 @@ function ProjectDetails({ initial, onClose }) {
 export function Projects() {
   const [selected, select] = useState(null);
   return (
-    <section id="projects" className="section wrap" aria-labelledby="projects-title">
-      <div className="section-heading" data-reveal="">
-        <h2 id="projects-title">Selected projects<span>.</span></h2>
-        <a className="text-link" href={`${github}?tab=repositories`} target="_blank" rel="noopener noreferrer">
-          All repositories <ArrowUpRight size={18} />
-        </a>
-      </div>
-      <div className="project-grid featured">
-        {projects.slice(0, 3).map((project, i) => <ProjectCard key={project.repo} index={i} onOpen={select} />)}
-      </div>
-      <details className="more-projects">
-        <summary>
-          <span className="closed-label">Show more projects</span>
-          <span className="open-label">Show fewer projects</span>
-          <ChevronDown size={18} />
-        </summary>
-        <div className="project-grid">
-          {projects.slice(3).map((project, i) => <ProjectCard key={project.repo} index={i + 3} onOpen={select} />)}
+    <section id="projects" className="band" aria-labelledby="projects-title">
+      <div className="section wrap">
+        <SectionTitle id="projects-title">Projects</SectionTitle>
+        <div className="timeline project-grid featured" data-track="">
+          {projects.slice(0, 3).map((project, i) => <ProjectCard key={project.repo} index={i} onOpen={select} />)}
         </div>
-      </details>
-      {selected !== null && <ProjectDetails initial={selected} onClose={() => select(null)} />}
+        <details className="more-projects">
+          <summary>
+            <span className="closed-label">Show more projects</span>
+            <span className="open-label">Show fewer projects</span>
+            <ChevronDown size={18} />
+          </summary>
+          <div className="timeline project-grid" data-track="">
+            {projects.slice(3).map((project, i) => <ProjectCard key={project.repo} index={i + 3} onOpen={select} />)}
+          </div>
+        </details>
+        <div className="repos">
+          <a className="text-link" href={`${github}?tab=repositories`} target="_blank" rel="noopener noreferrer">
+            All repositories <ArrowUpRight size={18} />
+          </a>
+        </div>
+        {selected !== null && <ProjectDetails initial={selected} onClose={() => select(null)} />}
+      </div>
     </section>
   );
 }

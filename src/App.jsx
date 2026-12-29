@@ -2,6 +2,7 @@ import { Navbar } from "@/layout/Navbar";
 import { Hero } from "@/sections/Hero";
 import { Projects } from "@/sections/Projects";
 import { Skills } from "@/sections/Skills";
+import { Education, Achievements, CodingProfiles } from "@/sections/Background";
 import { About } from "@/sections/About";
 import { Certificates } from "@/sections/Certificates";
 import { Contact } from "@/sections/Contact";
@@ -16,9 +17,12 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero motion={motion} toggleMotion={toggleMotion} />
-        <Projects />
         <About />
+        <Education />
         <Skills />
+        <Projects />
+        <Achievements />
+        <CodingProfiles />
         <Certificates />
         <Contact />
       </main>

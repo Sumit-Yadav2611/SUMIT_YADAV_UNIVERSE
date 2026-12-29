@@ -1,4 +1,5 @@
-import { ArrowUpRight, BrainCircuit, CodeXml, Sparkles, Terminal } from "lucide-react";
+import { ArrowUpRight, CalendarDays, LockKeyhole, Sparkles, Terminal } from "lucide-react";
+import { SectionTitle } from "@/Components/SectionTitle";
 import "./certificates.css";
 
 const certificates = [
@@ -12,6 +13,13 @@ const certificates = [
     signIn: true,
   },
   {
+    title: "Mastering Data Structures & Algorithms using C and C++",
+    issuer: "Udemy",
+    date: "2026-08",
+    url: "https://www.udemy.com/certificate/UC-af96577f-7e5c-4bf1-a8c8-32ccea579a5b/",
+    image: "/credentials/udemy.jpg",
+  },
+  {
     title: "The Joy of Computing using Python",
     issuer: "NPTEL",
     date: "2026-04",
@@ -21,43 +29,45 @@ const certificates = [
     signIn: true,
   },
   {
-    title: "Data Structures and Algorithms (DSA)",
-    issuer: "Udemy",
-    date: "2026-02",
-    url: "https://www.udemy.com/certificate/UC-af96577f-7e5c-4bf1-a8c8-32ccea579a5b/",
-    icon: CodeXml,
-    color: "green",
-  },
-  {
     title: "Artificial Intelligence Program",
     issuer: "1Stop",
     date: "2025-09",
     url: "https://drive.google.com/file/d/1_bbopmjUiBiQnWWaGIqk527e9ovnV3vb/view?usp=sharing",
-    icon: BrainCircuit,
-    color: "orange",
+    image: "/credentials/1stop.png",
     participation: true,
   },
 ];
 
 const monthYear = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
 
+function CredentialCover({ cert }) {
+  if (cert.image) return <img src={cert.image} alt="" loading="lazy" />;
+  return (
+    <div className={`course-cover ${cert.color}`} aria-hidden="true">
+      <div className="course-orbit" />
+      <cert.icon />
+      <strong>{cert.issuer}</strong>
+    </div>
+  );
+}
+
 export function Certificates() {
   return (
     <section className="wrap section certificates" id="certificates" aria-labelledby="certificates-title">
-      <h2 id="certificates-title" data-reveal="">Certificates<span>.</span></h2>
+      <SectionTitle id="certificates-title">Certifications</SectionTitle>
       <ul className="certificate-grid">
         {certificates.map((cert, i) => (
           <li key={cert.url} data-reveal={i * 70}>
-            <a className="certificate" href={cert.url} target="_blank" rel="noopener noreferrer">
-              <span className={`credential-icon ${cert.color}`}><cert.icon aria-hidden="true" /></span>
-              <div>
+            <a className="certificate panel" href={cert.url} target="_blank" rel="noopener noreferrer">
+              <div className="credential-cover"><CredentialCover cert={cert} /></div>
+              <div className="credential-desc">
                 <div className="issuer">{cert.issuer}
-                  <time dateTime={cert.date}>{monthYear.format(new Date(cert.date))}</time>
+                  <time dateTime={cert.date}><CalendarDays size={14} />{monthYear.format(new Date(cert.date))}</time>
                 </div>
                 <h3>{cert.title}</h3>
+                {cert.signIn && <small><LockKeyhole size={13} /> Google sign-in may be required</small>}
                 <div className="credential-action">
-                  <span>View {cert.participation && "participation "}certificate <ArrowUpRight size={16} /></span>
-                  {cert.signIn && <small>Google sign-in may be required</small>}
+                  View {cert.participation && "participation "}certificate <ArrowUpRight size={16} />
                 </div>
               </div>
             </a>

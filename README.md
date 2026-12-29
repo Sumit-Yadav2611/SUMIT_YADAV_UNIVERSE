@@ -8,6 +8,8 @@ My portfolio as a Computer Science and Engineering student at NIT Patna. Built w
 - Switch between skill categories for examples and repository links. The education timeline, coding milestones, certificates and résumé follow my application materials.
 - The portrait responds to pointer movement. The control beside the tech stack pauses motion. The page respects reduced motion preferences and remembers the theme.
 
+The Education and Projects timelines follow scroll progress. The navigation highlights the current section and includes a shortcut back to the top. Project artwork lives in `public/work` and the two public certificate previews live in `public/credentials`. The other two course covers link to their original files.
+
 ## Run locally
 
 Use Node.js 22.12 or newer and npm.
@@ -30,5 +32,5 @@ With no configuration the form opens a draft in the visitor’s email app. To en
 ## Update content
 
 - Change contact and profile links in `src/profile.js` and keep the no-script email link in `index.html` in sync.
-- Edit projects, skills, education and certificates in the corresponding files under `src/sections`. Check each credential link in a signed-out browser.
+- Edit education, milestones and coding links in `src/sections/Background.jsx`. Update projects and certificates in `src/sections/Projects.jsx` and `src/sections/Certificates.jsx`. Check each credential link in a signed-out browser.
 - Replace `public/Sumit_Yadav_Resume.pdf` to update the download. If you replace the photo, adjust the clipping path in `src/Components/Portrait.jsx`.

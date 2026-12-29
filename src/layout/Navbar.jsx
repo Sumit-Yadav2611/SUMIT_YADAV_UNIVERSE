@@ -1,8 +1,12 @@
-import { ArrowDownToLine, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowDownToLine, ArrowUp, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { resume } from "@/profile";
 
-const sections = ["Home", "Projects", "About", "Skills", "Certificates", "Contact"];
+const sections = [
+  ["home", "Home"], ["about", "About"], ["education", "Education"],
+  ["skills", "Skills"], ["projects", "Projects"], ["achievements", "Achievements"],
+  ["coding-profiles", "Coding Profiles"], ["certificates", "Certifications"], ["contact", "Contact"],
+];
 
 function ThemeSwitch() {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
@@ -33,13 +37,21 @@ export function Navbar() {
   const header = useRef(null);
 
   useEffect(() => {
-    const elements = sections.map((label) => document.getElementById(label.toLowerCase()));
+    const elements = sections.map(([id]) => document.getElementById(id));
+    const tracks = Array.from(document.querySelectorAll("[data-track]"));
     function update() {
       const range = document.documentElement.scrollHeight - window.innerHeight;
       const atEnd = window.scrollY >= range - 2;
       const progress = Math.max(0, Math.min(1, window.scrollY / (range || 1)));
       header.current.style.setProperty("--progress", progress);
-      const marker = header.current.offsetHeight + 40;
+      header.current.toggleAttribute("data-scrolled", window.scrollY > window.innerHeight * .65);
+      const marker = header.current.offsetHeight + 50;
+      for (const track of tracks) {
+        const rect = track.getBoundingClientRect();
+        if (!rect.height) continue;
+        const distance = (window.innerHeight * .58 - rect.top) / rect.height;
+        track.style.setProperty("--travel", Math.min(1, Math.max(0, distance)));
+      }
       const active = elements.findLast((element) => element.getBoundingClientRect().top <= marker);
       setCurrent(atEnd ? "contact" : active?.id ?? "home");
     }
@@ -95,15 +107,18 @@ export function Navbar() {
           </button>
         </div>
         <nav id="primary-nav" aria-label="Main" className={open ? "links expanded" : "links"}>
-          {sections.map((label) => {
-            const id = label.toLowerCase();
-            return (
-              <a key={id} href={`#${id}`} aria-current={id === current ? "location" : undefined}
-                onClick={() => setOpen(false)}>{label}</a>
-            );
-          })}
+          {sections.map(([id, label]) => (
+            <a key={id} href={`#${id}`} aria-current={id === current ? "location" : undefined}
+              onClick={() => setOpen(false)}>{label}</a>
+          ))}
         </nav>
       </div>
+      <a className="back-top" href="#home" aria-label="Back to top" onClick={() => setOpen(false)}>
+        <ArrowUp size={21} />
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" pathLength="1" />
+        </svg>
+      </a>
     </header>
   );
 }

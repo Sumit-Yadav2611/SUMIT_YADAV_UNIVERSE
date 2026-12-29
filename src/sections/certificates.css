@@ -1,44 +1,77 @@
-.certificates { border-top: 1px solid var(--line); }
-.certificate-grid {
-  margin-top: 38px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-.certificate {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 18px;
+.certificate-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px; }
+.certificate { display: flex; flex-direction: column; height: 100%; padding: 16px; }
+.credential-cover { aspect-ratio: 1.87; overflow: hidden; border-radius: 13px; background: #e7ebf2; }
+.credential-cover img { height: 100%; width: 100%; object-fit: contain; transition: transform .45s; }
+.certificate:hover img { transform: scale(1.025); }
+.course-cover {
   height: 100%;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  padding: clamp(20px, 2vw, 28px);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  color: white;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 42% 0%,#9c68ff66,transparent 72%),
+    linear-gradient(145deg,#232248,#442384 60%,#24153f);
 }
-.certificate:hover { border-color: var(--link); transform: translateY(-2px); }
-.credential-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; }
-.credential-icon.purple { color: #6439bc; background: #f0e9ff; }
-.credential-icon.blue { color: #2052cd; background: #e5efff; }
-.credential-icon.green { color: #126954; background: #d9f5e9; }
-.credential-icon.orange { color: #ab421c; background: #ffebdb; }
-.issuer, .credential-action, .credential-action span {
+.course-cover.blue {
+  background: radial-gradient(ellipse at 72% 0%,#0dacc455,transparent 80%),
+    linear-gradient(145deg,#15275d,#063b70 60%,#0a1e3f);
+}
+.course-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle,#c0caff77 .8px,transparent 1px) 0 0 / 20px 20px;
+  mask-image: radial-gradient(ellipse,transparent 28%,#000 100%);
+}
+.course-orbit {
+  position: absolute;
+  z-index: -1;
+  inset: 7% 17%;
+  border-radius: 50%;
+  border: 1px solid #c2cdff3b;
+  transform: rotate(-20deg);
+  transition: transform .52s;
+}
+.course-orbit::after {
+  position: absolute;
+  content: "";
+  inset: 8% -12%;
+  border-radius: 50%;
+  border: 1px solid #8ea4ff59;
+  transform: rotate(35deg);
+}
+.certificate:hover .course-orbit { transform: rotate(-32deg) scale(1.1); }
+.course-cover svg { width: clamp(35px,5vw,61px); height: auto; stroke-width: 1.5; color: #cfccff; }
+.course-cover.blue svg { color: #7be4ff; }
+.course-cover strong { font-size: clamp(18px,2vw,26px); letter-spacing: -.04em; }
+.credential-desc { flex: 1; display: flex; flex-direction: column; padding: 22px 10px 9px; }
+.issuer, .issuer time, .credential-action, .certificate small {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
-.issuer, .credential-action { justify-content: space-between; flex-wrap: wrap; }
-.issuer { color: var(--muted); font-size: 14px; font-weight: 550; }
+.issuer { justify-content: space-between; flex-wrap: wrap; color: var(--muted); font-size: 14px; font-weight: 550; }
 .issuer time { font-weight: 450; white-space: nowrap; }
-.certificate h3 { margin: 9px 0 17px; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.032em; }
-.credential-action span { color: var(--link); font-size: 14px; font-weight: 650; }
-.credential-action small { color: var(--muted); font-size: 12px; }
-@media (max-width: 900px) {
-  .certificate-grid { grid-template-columns: 1fr; }
+.certificate h3 { margin: 10px 0 20px; font-size: clamp(19px,1.68vw,23px); }
+.certificate small { color: var(--muted); font-size: 13px; margin-bottom: 15px; }
+.credential-action {
+  justify-content: center;
+  color: var(--link);
+  background: var(--tint);
+  font-size: 15px;
+  font-weight: 650;
+  padding: 12px 7px;
+  border-radius: 12px;
+  margin-top: auto;
 }
 @media (max-width: 760px) {
-  .certificate-grid { gap: 14px; margin-top: 24px; }
-  .certificate { padding: 18px 16px; gap: 13px; }
-  .credential-icon { width: 38px; height: 38px; border-radius: 10px; }
-  .credential-icon svg { width: 21px; }
+  .certificate-grid { grid-template-columns: minmax(0,1fr); gap: 19px; }
+  .certificate { padding: 12px; }
   .issuer { font-size: 13px; }
-  .certificate h3 { font-size: 18px; margin-bottom: 12px; }
+  .credential-desc { padding: 16px 4px 4px; }
+  .credential-action { font-size: 14px; }
 }

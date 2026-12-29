@@ -33,10 +33,11 @@ export function useMotion() {
         observer.unobserve(target);
         if (target.contains(document.activeElement)) continue;
         const offset = Number(target.dataset.reveal) || 0;
+        const x = (Number(target.dataset.side) || 0) * 32;
         const animation = target.animate([
-          { opacity: 0, transform: "translateY(22px)" },
+          { opacity: 0, transform: `translate(${x}px, 25px) scale(.985)` },
           { opacity: 1, transform: "translateY(0)" },
-        ], { duration: 580, delay: offset, fill: "backwards", easing: "cubic-bezier(.16,.7,.2,1)" });
+        ], { duration: 680, delay: offset, fill: "backwards", easing: "cubic-bezier(.16,.7,.2,1)" });
         active.add(animation);
         animation.onfinish = () => active.delete(animation);
       }

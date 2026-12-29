@@ -5,6 +5,7 @@ import {
   siVite, siNodedotjs, siFastapi, siPostgresql, siMongodb, siSqlite, siExpress, siGooglegemini,
   siPandas, siScikitlearn, siCloudflare, siJupyter, siNumpy,
 } from "simple-icons";
+import { SectionTitle } from "@/Components/SectionTitle";
 import { github } from "@/profile";
 
 const groups = [
@@ -42,8 +43,8 @@ export function Skills() {
   const [active, setActive] = useState(groups[0]);
   return (
     <section id="skills" className="wrap section" aria-labelledby="skills-title">
+      <SectionTitle id="skills-title">Skills</SectionTitle>
       <div className="section-heading" data-reveal="">
-        <h2 id="skills-title">Skills<span>.</span></h2>
         <div role="group" aria-label="Skill categories" className="categories">
           {groups.map((group) => (
             <button key={group.name} aria-pressed={group === active}

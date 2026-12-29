@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, Phone, Send } from "lucide-react";
 import emailjs from "@emailjs/browser";
-import { email } from "@/profile";
+import { siInstagram, siYoutube } from "simple-icons";
+import { email, youtube, instagram } from "@/profile";
 
 const service = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -100,6 +101,16 @@ export function Contact() {
           </div>
           <a className="phone" href="tel:+919889229587"><Phone size={18} />+91 98892 29587</a>
           <p role="status">{copyStatus}</p>
+          <div className="social-links">
+            <a href={youtube} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siYoutube.path} /></svg>
+              YouTube
+            </a>
+            <a href={instagram} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siInstagram.path} /></svg>
+              Instagram
+            </a>
+          </div>
         </div>
         <ContactForm />
       </div>
