@@ -6,9 +6,11 @@ import {
   siPandas, siScikitlearn, siCloudflare, siJupyter, siNumpy,
 } from "simple-icons";
 import { SectionTitle } from "@/Components/SectionTitle";
+import { TechStack } from "./TechStack";
 import { github } from "@/profile";
 
 const groups = [
+  { name: "Tech Stack" },
   {
     name: "Languages",
     items: [siCplusplus, siJavascript, siPython, siTypescript, siOpenjdk],
@@ -55,24 +57,26 @@ export function Skills() {
         </div>
       </div>
       <div id="skill-panel" aria-live="polite" aria-atomic="true" data-reveal="80">
-        <div className="skill-panel" key={active.name}>
-          <ul>
-            {active.items.map((icon, index) => (
-              <li key={icon.slug} style={{ animationDelay: index * 40 + "ms" }}>
-                <svg data-icon={icon.slug} viewBox="0 0 24 24" aria-hidden="true" fill={"#" + icon.hex}>
-                  <path d={icon.path} />
-                </svg>
-                {icon === siOpenjdk ? "Java" : icon.title}
-              </li>
-            ))}
-          </ul>
-          <div className="example">
-            <p>{active.example}</p>
-            <a className="text-link" href={github + "/" + active.repo} target="_blank" rel="noopener noreferrer">
-              {active.link} <ArrowUpRight size={17} />
-            </a>
+        {!active.items ? <TechStack /> : (
+          <div className="skill-panel" key={active.name}>
+            <ul>
+              {active.items.map((icon, index) => (
+                <li key={icon.slug} style={{ animationDelay: index * 40 + "ms" }}>
+                  <svg data-icon={icon.slug} viewBox="0 0 24 24" aria-hidden="true" fill={"#" + icon.hex}>
+                    <path d={icon.path} />
+                  </svg>
+                  {icon === siOpenjdk ? "Java" : icon.title}
+                </li>
+              ))}
+            </ul>
+            <div className="example">
+              <p>{active.example}</p>
+              <a className="text-link" href={github + "/" + active.repo} target="_blank" rel="noopener noreferrer">
+                {active.link} <ArrowUpRight size={17} />
+              </a>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

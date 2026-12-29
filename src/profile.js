@@ -5,6 +5,7 @@ export const codeforces = "https://codeforces.com/profile/sumitkrishan1126";
 export const codechef = "https://www.codechef.com/users/sumitkrishna_s";
 export const geeksforgeeks = "https://www.geeksforgeeks.org/profile/sumitkrisuj7v";
 export const youtube = "https://www.youtube.com/@SumitKrishnaNITp";
-export const instagram = "https://www.instagram.com/sumitkrishna_S/";
+export const instagram = "https://www.instagram.com/sumitkrishna_s/";
+export const snapchat = "https://www.snapchat.com/add/sumit_krish1060?share_id=2D2AAFWX5C0&locale=en-GB";
 export const email = "sumitkrishna1126@gmail.com";
 export const resume = "/Sumit_Yadav_Resume.pdf";

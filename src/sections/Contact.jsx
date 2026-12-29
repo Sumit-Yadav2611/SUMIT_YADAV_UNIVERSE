@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, Phone, Send } from "lucide-react";
 import emailjs from "@emailjs/browser";
-import { siInstagram, siYoutube } from "simple-icons";
-import { email, youtube, instagram } from "@/profile";
+import { siInstagram, siSnapchat, siYoutube } from "simple-icons";
+import { email, youtube, instagram, snapchat } from "@/profile";
 
 const service = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -106,9 +106,15 @@ export function Contact() {
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siYoutube.path} /></svg>
               YouTube
             </a>
-            <a href={instagram} target="_blank" rel="noopener noreferrer">
+            <a className="instagram" href={instagram} target="_blank" rel="noopener noreferrer"
+              title="@sumitkrishna_s" aria-label="Instagram @sumitkrishna_s">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siInstagram.path} /></svg>
               Instagram
+            </a>
+            <a className="snapchat" href={snapchat} target="_blank" rel="noopener noreferrer"
+              title="@sumit_krish1060" aria-label="Snapchat @sumit_krish1060">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siSnapchat.path} /></svg>
+              Snapchat
             </a>
           </div>
         </div>

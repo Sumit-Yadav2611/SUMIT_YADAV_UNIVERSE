@@ -1,8 +1,18 @@
-import { ArrowUpRight, CalendarDays, LockKeyhole, Sparkles, Terminal } from "lucide-react";
+import { ArrowUpRight, Award, CalendarDays, LockKeyhole, Sparkles, Terminal } from "lucide-react";
 import { SectionTitle } from "@/Components/SectionTitle";
 import "./certificates.css";
 
 const certificates = [
+  {
+    title: "Social Networks",
+    issuer: "NPTEL · IIT Madras",
+    date: "2026-10",
+    period: "Jul – Oct 2026",
+    distinction: "Elite · Top 1%",
+    score: "97%",
+    url: "/credentials/Social_Networks_Certificate.pdf",
+    image: "/credentials/social-networks.jpg",
+  },
   {
     title: "Generative AI Essentials",
     issuer: "TCS iON Career Edge",
@@ -57,17 +67,23 @@ export function Certificates() {
       <SectionTitle id="certificates-title">Certifications</SectionTitle>
       <ul className="certificate-grid">
         {certificates.map((cert, i) => (
-          <li key={cert.url} data-reveal={i * 70}>
+          <li key={cert.url} className={cert.distinction ? "featured-certificate" : undefined} data-reveal={i * 70}>
             <a className="certificate panel" href={cert.url} target="_blank" rel="noopener noreferrer">
               <div className="credential-cover"><CredentialCover cert={cert} /></div>
               <div className="credential-desc">
                 <div className="issuer">{cert.issuer}
-                  <time dateTime={cert.date}><CalendarDays size={14} />{monthYear.format(new Date(cert.date))}</time>
+                  <time dateTime={cert.date}><CalendarDays size={14} />{cert.period ?? monthYear.format(new Date(cert.date))}</time>
                 </div>
                 <h3>{cert.title}</h3>
+                {cert.distinction && (
+                  <div className="credential-result">
+                    <strong>{cert.score}</strong>
+                    <span><Award size={20} aria-hidden="true" />{cert.distinction}</span>
+                  </div>
+                )}
                 {cert.signIn && <small><LockKeyhole size={13} /> Google sign-in may be required</small>}
                 <div className="credential-action">
-                  View {cert.participation && "participation "}certificate <ArrowUpRight size={16} />
+                  View {cert.participation && "participation "}certificate{cert.url.endsWith(".pdf") && " (PDF)"} <ArrowUpRight size={16} />
                 </div>
               </div>
             </a>

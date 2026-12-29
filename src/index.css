@@ -192,7 +192,16 @@ h2 { font-size: clamp(36px,3.75vw,52px); line-height: 1.15; letter-spacing: -.04
 }
 .social-links a:hover { border-color: var(--link); transform: translateY(-2px); }
 .social-links svg { width: 19px; fill: #ef303f; }
-.social-links a:last-child svg { fill: #e8498c; }
+.social-links .instagram svg { fill: #e8498c; }
+.social-links .snapchat svg { fill: #161619; background: #fffc00; padding: 2px; border-radius: 5px; }
+@media (max-width: 960px) {
+  .social-links { gap: 7px; }
+  .social-links a { padding-inline: 8px; font-size: 13px; gap: 5px; }
+}
+@media (max-width: 380px) {
+  .social-links { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .social-links a { flex-direction: column; padding: 9px 0; }
+}
 .address .icon-button { margin-left: 4px; color: var(--muted); }
 .address .icon-button svg { width: 17px; }
 fieldset { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
