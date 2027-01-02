@@ -1,74 +1,60 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, Phone, Send } from "lucide-react";
-import emailjs from "@emailjs/browser";
+import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { siInstagram, siSnapchat, siYoutube } from "simple-icons";
 import { email, youtube, instagram, snapchat } from "@/profile";
-
-const service = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-const canSend = Boolean(service && template && publicKey);
+import { draftLinks } from "@/contact";
 
 function ContactForm() {
-  const [status, setStatus] = useState("idle");
-  const sending = status === "sending";
+  const [fields, setFields] = useState({ name: "", from: "", message: "" });
+  const [notice, setNotice] = useState("");
+  const links = draftLinks(fields);
 
-  async function submit(event) {
-    event.preventDefault();
-    if (sending) return;
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = data.get("name").trim();
-    const from = data.get("email").trim();
-    const message = data.get("message").trim();
+  function edit(event) {
+    const { name, value } = event.target;
+    setFields(current => ({ ...current, [name]: value }));
+    setNotice("");
+  }
 
-    if (!name || !message) {
-      setStatus("invalid");
-      return;
-    }
-    if (!canSend) {
-      const subject = encodeURIComponent("Portfolio enquiry from " + name);
-      const body = encodeURIComponent(`${message}\n\n${name}\n${from}`);
-      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-      setStatus("draft");
-      return;
-    }
-
-    setStatus("sending");
+  async function copyMessage() {
     try {
-      await emailjs.send(service, template, {
-        from_name: name,
-        from_email: from,
-        message,
-        to_name: "Sumit",
-      }, { publicKey });
-      form.reset();
-      setStatus("sent");
+      await navigator.clipboard.writeText(links.body);
+      setNotice("Message copied.");
     } catch {
-      setStatus("failed");
+      setNotice("Select the text in the message box to copy it manually.");
     }
   }
 
   return (
-    <form data-reveal="100" onSubmit={submit} onInput={() => setStatus("idle")}>
-      <fieldset disabled={sending}>
-        <label>Name<input name="name" autoComplete="name" placeholder="Your name" maxLength={90} required /></label>
-        <label>Email<input name="email" autoComplete="email" type="email" placeholder="you@example.com" required /></label>
-        <label className="wide">Message
-          <textarea name="message" placeholder="Tell me about the role or project…" rows={4} maxLength={1500} required />
-        </label>
-        <button className="btn btn-blue" type="submit">
-          {canSend ? <>{sending ? "Sending…" : "Send message"} <Send size={17} /></> :
-            <>Open email app <ArrowUpRight size={17} /></>}
-        </button>
-      </fieldset>
-      <p role="status">
-        {status === "sent" && "Thanks! Your message has been sent."}
-        {status === "invalid" && "Please enter your name and a message."}
-        {status === "draft" && "Send the draft in your email app. If it didn’t open, use the email address on this page."}
-        {status === "failed" && <>Something went wrong. Your message is still here. Please <a href={`mailto:${email}`}>email me directly</a>.</>}
-      </p>
-    </form>
+    <fieldset className="contact-form" aria-label="Write an email to Sumit" data-reveal="100">
+      <label>Name<input name="name" value={fields.name} onChange={edit} autoComplete="name"
+        placeholder="Your name" maxLength={90} /></label>
+      <label>Email<input name="from" value={fields.from} onChange={edit} autoComplete="email"
+        type="email" placeholder="you@example.com" maxLength={254} /></label>
+      <div className="wide">
+        <div className="message-label">
+          <label htmlFor="message">Message</label>
+          {fields.message.trim() && (
+            <button type="button" className="text-link" onClick={copyMessage}>
+              <Copy size={15} /> Copy message
+            </button>
+          )}
+        </div>
+        <textarea id="message" name="message" value={fields.message} onChange={edit}
+          placeholder="Tell me about the role or project…" rows={4} maxLength={1500} />
+        <p role="status">{notice}</p>
+      </div>
+      <div className="wide">
+        <div className="contact-actions">
+          <a className="btn btn-blue" href={links.gmail} target="_blank" rel="noopener noreferrer">
+            Open Gmail <ArrowUpRight size={17} />
+          </a>
+          <a className="btn btn-outline" href={links.outlook} target="_blank" rel="noopener noreferrer">
+            Open Outlook <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <p className="draft-note">Your draft opens in a new tab. Review it there and press <strong>Send</strong>.</p>
+      </div>
+    </fieldset>
   );
 }
 
@@ -94,8 +80,9 @@ export function Contact() {
             want to talk about one of my projects, I’d love to hear from you.
           </p>
           <div className="address">
-            <a href={`mailto:${email}`}><Mail size={19} />{email}</a>
-            <button className="icon-button" aria-label="Copy email address" title="Copy email address" onClick={copyEmail}>
+            <Mail size={19} />
+            <span>{email}</span>
+            <button type="button" className="icon-button" aria-label="Copy email address" title="Copy email address" onClick={copyEmail}>
               {copyStatus === "Copied" ? <Check /> : <Copy />}
             </button>
           </div>

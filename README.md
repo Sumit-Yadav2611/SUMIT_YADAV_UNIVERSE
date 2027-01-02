@@ -27,7 +27,9 @@ Import this repository as a separate Vite project. Use the repository root, the 
 
 ## Contact form
 
-With no configuration the form opens a draft in the visitor’s email app. To enable direct delivery, set the three public EmailJS client values listed in `.env.example` and rebuild. The template receives `from_name`, `from_email`, `message` and `to_name`. Set Reply-To to `from_email`. Keep private credentials out of client code.
+Visitors can open a prefilled Gmail or Outlook draft and press Send in their own account. The draft includes the recipient, subject, message and signature. The composer keeps the text on the page so visitors can copy it if a sign-in screen interrupts them. No mail API or environment variables are required.
+
+Run `node --test` to check both links, including special characters and line breaks, without sending email.
 
 ## Update content
 
